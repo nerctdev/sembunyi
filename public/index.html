@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEMBUNYI — Image Steganography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">SEMBUNYI</h1>
+      <p class="subtitle">// IMAGE STEGANOGRAPHY PROTOCOL v1.0 //</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab tab-active" role="tab" aria-selected="true" data-tab="encode" id="tab-encode">[ ENCODE ]</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="decode" id="tab-decode">[ DECODE ]</button>
+    </div>
+
+    <main class="main">
+      <!-- ENCODE PANEL -->
+      <section class="panel panel-encode panel-active" role="tabpanel" id="panel-encode" aria-labelledby="tab-encode">
+        <div class="upload-zone">
+          <label class="file-label" for="file-input-encode">
+            <span class="file-label-text">[ SELECT IMAGE ]</span>
+            <input type="file" id="file-input-encode" class="file-input" accept="image/png">
+          </label>
+          <p class="file-hint">PNG only — max resolution will apply</p>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvas-encode" class="canvas"></canvas>
+        </div>
+
+        <div class="capacity" id="capacity-indicator">
+          <span class="capacity-label">CAPACITY:</span>
+          <span class="capacity-value" id="capacity-value">--</span>
+          <span class="capacity-unit">chars</span>
+        </div>
+
+        <div class="message-area">
+          <label for="message-input" class="message-label">// SECRET MESSAGE //</label>
+          <textarea id="message-input" class="message-input" placeholder="Type your hidden message here..." rows="3" disabled></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-encode" class="btn btn-primary" disabled>ENCODE</button>
+          <button id="btn-download" class="btn" disabled>DOWNLOAD</button>
+        </div>
+      </section>
+
+      <!-- DECODE PANEL -->
+      <section class="panel panel-decode" role="tabpanel" id="panel-decode" aria-labelledby="tab-decode">
+        <div class="upload-zone">
+          <label class="file-label" for="file-input-decode">
+            <span class="file-label-text">[ SELECT IMAGE ]</span>
+            <input type="file" id="file-input-decode" class="file-input" accept="image/png">
+          </label>
+          <p class="file-hint">Upload any PNG to check for hidden messages</p>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvas-decode" class="canvas"></canvas>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-decode" class="btn btn-primary" disabled>DECODE</button>
+        </div>
+
+        <div class="result-area" id="result-area" hidden>
+          <div class="result-header">// DECODED MESSAGE //</div>
+          <div class="result-content" id="result-content"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="log-panel">
+      <div class="log-header">// SYSTEM LOG //</div>
+      <div class="log-output" id="log-output">
+        <div class="log-entry log-info">SYSTEM INITIALIZED. AWAITING INPUT...</div>
+      </div>
+    </aside>
+
+    <footer class="footer">
+      <span class="footer-text">OPERATION: ACTIVE — ALL TRANSMISSIONS ENCRYPTED</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

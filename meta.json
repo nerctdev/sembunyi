@@ -1,0 +1,14 @@
+{
+  "name": "SEMBUNYI",
+  "description": "Hide secret messages inside images using steganography \u2014 pixel-level LSB manipulation via Canvas API",
+  "icon": "\ud83d\udd75\ufe0f",
+  "type": "web",
+  "tech": "node+vanillajs+canvas",
+  "tags": [
+    "luarbiasa",
+    "security",
+    "creative"
+  ],
+  "port": 3112,
+  "date": "2026-06-03"
+}

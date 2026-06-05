@@ -1,0 +1,13 @@
+{
+  "name": "sembunyi",
+  "version": "1.0.0",
+  "description": "Image steganography tool — hide secret messages inside PNG images",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
